@@ -45,6 +45,13 @@ def validate(line):
         raise ValueError(
             "entry line is %d characters, over the %d limit" % (len(line), MAX_LENGTH)
         )
+    # The brief is about Bitcoin *and* AI agents in 2027, so a line that
+    # only mentions one of them does not count — require all three markers.
+    for marker in ("2027", "Bitcoin", "AI"):
+        if marker not in line:
+            raise ValueError(
+                "entry line must mention %r (Bitcoin and AI agents in 2027)" % marker
+            )
 
 
 def main(argv):
